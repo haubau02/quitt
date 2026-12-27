@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quitt">
+<meta name="theme-color" content="#141013">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Quitt</title>
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1><i aria-hidden="true"></i>Quitt</h1><span id="mode"></span></header>
+<main>
+  <section id="setup" hidden></section>
+
+  <section id="tab-entry" hidden>
+    <form id="entry" autocomplete="off">
+      <h2 id="entry-title" hidden></h2>
+      <div class="scan">
+        <label class="upload"><input type="file" id="receipt" accept="image/*"><span><svg viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b id="receipt-label">Beleg fotografieren oder hochladen</b></span></label>
+        <div id="receipt-result" role="status"></div>
+      </div>
+      <div class="daybar">
+        <button type="button" id="day-prev" aria-label="Voriger Tag"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <label><strong id="day-name"></strong><input type="date" name="date" aria-label="Datum" required></label>
+        <button type="button" id="day-next" aria-label="Nächster Tag"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <fieldset class="chips"><legend>Wer hat an dem Tag gearbeitet?</legend><div id="crew"></div></fieldset>
+      <fieldset class="chips" id="who-set"><legend>Für wen trägst du ein?</legend><div id="who"></div><p class="hint" id="day-status"></p></fieldset>
+      <div id="amounts">
+      <div id="kind" class="switch" role="radiogroup" aria-label="Bezahlung"><label><input type="radio" name="kind" value="revenue" checked><span>Umsatz</span></label><label><input type="radio" name="kind" value="hours"><span>Stunden</span></label></div>
+      <label class="amount only-revenue"><span>Umsatz</span><span class="money"><input name="umsatz" inputmode="decimal" placeholder="0,00" required><b>€</b></span></label>
+      <label class="amount only-hours" hidden><span>Arbeitszeit ohne Pause</span><span class="money"><input name="stunden" inputmode="decimal" placeholder="0:00"><b>Std.</b></span></label>
+      <label class="line only-revenue"><span>Storno</span><input name="storno" inputmode="decimal" placeholder="0,00"></label>
+      <label class="line only-revenue"><span>Personalgetränke</span><input name="getraenke" inputmode="decimal" placeholder="0,00"></label>
+      <label class="line only-revenue"><span>Essen</span><input name="essen" inputmode="decimal" placeholder="0,00"></label>
+      <p class="preview" id="preview"></p>
+      <button class="primary">Speichern</button>
+      <button type="button" class="plain" id="no-revenue" hidden></button>
+      <button type="button" class="plain" id="cancel" hidden>Abbrechen</button>
+      <button type="button" class="plain" id="delete" hidden>Eintrag löschen</button>
+      </div>
+      <div id="open-list"></div>
+    </form>
+  </section>
+
+  <div class="month" id="month-nav" hidden>
+    <button id="prev" aria-label="Voriger Monat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><strong id="month-name"></strong><small id="month-range"></small></div>
+    <button id="next" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <section id="tab-days" hidden></section>
+  <section id="tab-month" hidden></section>
+  <section id="tab-team" hidden></section>
+</main>
+<nav id="nav" hidden>
+  <button data-tab="entry"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Eintragen</button>
+  <button data-tab="days"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></svg>Tage</button>
+  <button data-tab="month"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg>Abrechnung</button>
+  <button data-tab="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 2.5-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2.300.8 3.5 2.700 3.5 5.5"/></svg>Team</button>
+</nav>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
